@@ -87,16 +87,12 @@ function install_common() {
         exit 1
     fi
 
+    ln -sf "$(pwd)/gitconfig" ~/.gitconfig || true
+
     curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash
 
     mkdir -p ~/.config/ghostty/
     ln -sf "$(pwd)/config.ghostty" ~/.config/ghostty/config.ghostty || true
-
-    if [[ ! -d ~/tokyonight ]]; then
-        git clone https://github.com/folke/tokyonight.nvim ~/tokyonight
-    fi
-
-    ln -sf "$(pwd)/gitconfig" ~/.gitconfig || true
 }
 
 function install_fish() {

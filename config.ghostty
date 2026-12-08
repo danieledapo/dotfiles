@@ -1,4 +1,4 @@
-theme = TokyoNight Storm
+theme = Catppuccin Frappe
 
 keybind = ctrl+t=new_tab
 keybind = ctrl+p>r=new_split:right

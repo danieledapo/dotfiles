@@ -1,5 +1,3 @@
-source ~/tokyonight/extras/fish/tokyonight_storm.fish
-
 set -g __fish_git_prompt_showdirtystate 1
 set -g __fish_git_prompt_showuntrackedfiles 1
 set -g __fish_git_prompt_showupstream informative
