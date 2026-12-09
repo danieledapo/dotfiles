@@ -1,5 +1,8 @@
 theme = Catppuccin Frappe
 
+# disable programming ligatures
+font-feature = -calt
+
 keybind = ctrl+t=new_tab
 keybind = ctrl+p>r=new_split:right
 keybind = ctrl+p>d=new_split:down
