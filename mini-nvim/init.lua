@@ -54,6 +54,8 @@ vim.pack.add({
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/nvim-treesitter/nvim-treesitter",
 	"https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+
+	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 })
 
 -- ============================================================================
@@ -122,7 +124,7 @@ end)
 
 -- editing ui
 now(function()
-	require("mini.statuscolumn").setup({})
+	-- require("mini.statuscolumn").setup({})
 	require("mini.statusline").setup({})
 	require("mini.tabline").setup({})
 end)
@@ -142,9 +144,9 @@ end)
 now(function()
 	require("mini.icons").setup({})
 	require("mini.input").setup({})
-	require("mini.starter").setup({})
+	require("mini.starter").setup({ evaluate_single = true })
 
-	vim.cmd("color catppuccin")
+	vim.cmd("colorscheme catppuccin-frappe")
 end)
 
 -- pickers
@@ -204,17 +206,24 @@ later(function()
 	require("mason").setup({})
 
 	require("conform").setup({
-		format_on_save = {
-			timeout_ms = 500,
-			lsp_format = "fallback",
-		},
+		format_on_save = function(bufnr)
+			local on_demand_formats = { "json" }
+			if vim.tbl_contains(on_demand_formats, vim.bo[bufnr].filetype) then
+				return
+			end
+
+			return {
+				timeout_ms = 500,
+				lsp_format = "fallback",
+			}
+		end,
 		formatters_by_ft = {
-			python = { "ruff_format", "ruff_organize_imports" },
+			python = { "ruff_format" },
+			json = { "jq" },
 		},
 	})
 
-	vim.lsp.enable("stylua")
-	vim.lsp.enable("ty")
+	vim.lsp.enable({ "rust_analyzer", "stylua", "ty" })
 end)
 
 -- ============================================================================
