@@ -241,11 +241,15 @@ vim.keymap.set({ "i", "n", "x" }, "<Esc>", "<C-c>", { desc = "Escape and Clear",
 
 -- general
 nmap("gb", "<C-o>", "Go back")
-nmap("m", "<Cmd>Mason<CR>", "Mason")
+nmap_leader("pu", "<Cmd> lua vim.pack.update()<CR>", "Update")
 
 -- explore
 nmap_leader("e", "<Cmd>lua MiniFiles.open()<CR>", "Directory")
-nmap_leader("un", "<Cmd>lua MiniNotify.show_history()<CR>", "Notifications")
+
+-- git
+nmap_leader("gb", function()
+	require("mini.git").show_at_cursor()
+end, "Blame current line")
 
 -- picker
 nmap_leader("uc", "<Cmd>Pick colorschemes<CR><Tab>", "Colorschemes")
@@ -259,6 +263,7 @@ nmap_leader("fm", "<Cmd>Pick git_hunks<CR>", "Modified hunks (all)")
 nmap_leader("fM", '<Cmd>Pick git_hunks path="%"<CR>', "Modified hunks (buf)")
 
 -- lsp
+nmap_leader("m", "<Cmd>Mason<CR>", "Mason")
 nmap_leader("la", "<Cmd>lua vim.lsp.buf.code_action()<CR>", "Actions")
 nmap_leader("ld", "<Cmd>lua vim.diagnostic.open_float()<CR>", "Diagnostic popup")
 nmap_leader("lf", '<Cmd>lua require("conform").format()<CR>', "Format")
@@ -312,6 +317,7 @@ later(function()
 				{ mode = "n", keys = "<Leader>f", desc = "+Find" },
 				{ mode = "n", keys = "<Leader>g", desc = "+Git" },
 				{ mode = "n", keys = "<Leader>l", desc = "+Language" },
+				{ mode = "n", keys = "<Leader>p", desc = "+Plugins" },
 				{ mode = "n", keys = "<Leader>u", desc = "+UI" },
 			},
 
