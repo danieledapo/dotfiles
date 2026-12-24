@@ -94,7 +94,7 @@ end)
 now_if_args(function()
 	local minimisc = require("mini.misc")
 	minimisc.setup({})
-	minimisc.setup_auto_root()
+	minimisc.setup_auto_root({ ".git" })
 	minimisc.setup_restore_cursor()
 	minimisc.setup_termbg_sync()
 end)
@@ -252,15 +252,26 @@ nmap_leader("gb", function()
 end, "Blame current line")
 
 -- picker
-nmap_leader("uc", "<Cmd>Pick colorschemes<CR><Tab>", "Colorschemes")
-nmap_leader(" ", "<Cmd>Pick files<CR>", "Git Files")
-nmap_leader("/", "<Cmd>Pick grep_live<CR>", "Grep live")
+local function open_picker_at_root(picker_name)
+	local picker = MiniPick.builtin[picker_name]
+	local root = vim.fs.root(0, { ".git" }) or vim.fn.getcwd()
+	return picker(nil, { source = { cwd = root } })
+end
+
+nmap_leader(" ", function()
+	open_picker_at_root("files")
+end, "Git Files")
+nmap_leader("/", function()
+	open_picker_at_root("grep_live")
+end, "Grep live")
+
 nmap_leader("fb", "<Cmd>Pick buffers<CR>", "Buffers")
 nmap_leader("fc", "<Cmd>Pick git_commits<CR>", "Commits (all)")
 nmap_leader("fh", "<Cmd>Pick help<CR>", "Help tags")
 nmap_leader("fk", "<Cmd>Pick keymaps<CR>", "Keymaps")
 nmap_leader("fm", "<Cmd>Pick git_hunks<CR>", "Modified hunks (all)")
 nmap_leader("fM", '<Cmd>Pick git_hunks path="%"<CR>', "Modified hunks (buf)")
+nmap_leader("uc", "<Cmd>Pick colorschemes<CR><Tab>", "Colorschemes")
 
 -- lsp
 nmap_leader("m", "<Cmd>Mason<CR>", "Mason")
