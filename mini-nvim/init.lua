@@ -151,6 +151,7 @@ end)
 now(function()
 	require("mini.icons").setup({})
 	require("mini.input").setup({})
+	require("mini.notify").setup({})
 	require("mini.starter").setup({ evaluate_single = true })
 
 	vim.cmd("colorscheme catppuccin-frappe")
@@ -209,11 +210,27 @@ end)
 -- LSP, Linting, Formatting & Completion
 -- ============================================================================
 
+vim.g.disable_autoformat = false
+local function toggle_autoformat_on_save()
+	if vim.g.disable_autoformat then
+		vim.g.disable_autoformat = false
+		require("conform").format()
+		vim.notify("Auto-formatting on save enabled", vim.log.levels.INFO)
+	else
+		vim.g.disable_autoformat = true
+		vim.notify("Auto-formatting on save disabled", vim.log.levels.INFO)
+	end
+end
+
 later(function()
 	require("mason").setup({})
 
 	require("conform").setup({
 		format_on_save = function(bufnr)
+			if vim.g.disable_autoformat then
+				return
+			end
+
 			local on_demand_formats = { "json" }
 			if vim.tbl_contains(on_demand_formats, vim.bo[bufnr].filetype) then
 				return
@@ -226,7 +243,7 @@ later(function()
 		end,
 
 		formatters_by_ft = {
-			python = { "ruff_format" },
+			python = { "ruff_format", "ruff_organize_imports" },
 			json = { "jq" },
 		},
 	})
@@ -286,6 +303,7 @@ nmap_leader("m", "<Cmd>Mason<CR>", "Mason")
 nmap_leader("la", "<Cmd>lua vim.lsp.buf.code_action()<CR>", "Actions")
 nmap_leader("ld", "<Cmd>lua vim.diagnostic.open_float()<CR>", "Diagnostic popup")
 nmap_leader("lf", '<Cmd>lua require("conform").format()<CR>', "Format")
+nmap_leader("lF", toggle_autoformat_on_save, "Toggle Auto-Format on save")
 nmap_leader("li", "<Cmd>lua vim.lsp.buf.implementation()<CR>", "Implementation")
 nmap_leader("lh", "<Cmd>lua vim.lsp.buf.hover()<CR>", "Hover")
 nmap_leader("ll", "<Cmd>lua vim.lsp.codelens.run()<CR>", "Lens")
