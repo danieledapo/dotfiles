@@ -20,12 +20,9 @@ vim.opt.clipboard = "unnamedplus"
 -- PLUGINS (vim.pack)
 -- ============================================================================
 
--- Define custom autocommand group and helper to create an autocommand.
--- Autocommands are Neovim's way to define actions that are executed on events
--- (like creating a buffer, setting an option, etc.).
 local gr = vim.api.nvim_create_augroup("custom-config", {})
 local new_autocmd = function(event, pattern, desc, callback)
-	local opts = { group = gr, pattern = pattern, callback = callback, desc = desc }
+	local opts = { group = gr, pattern = pattern, callback = callback, desc = desc, nested = true }
 	vim.api.nvim_create_autocmd(event, opts)
 end
 
@@ -57,6 +54,16 @@ vim.pack.add({
 
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 })
+
+-- ============================================================================
+-- Autocommands
+-- ============================================================================
+
+new_autocmd({ "FocusLost", "BufLeave" }, "*", "Auto-save on focus lost and buffer switch", function()
+	if vim.bo.modified and vim.bo.buftype == "" and vim.fn.expand("%") ~= "" then
+		vim.cmd("silent! update")
+	end
+end)
 
 -- ============================================================================
 -- MINI PLUGINS
@@ -217,6 +224,7 @@ later(function()
 				lsp_format = "fallback",
 			}
 		end,
+
 		formatters_by_ft = {
 			python = { "ruff_format" },
 			json = { "jq" },
