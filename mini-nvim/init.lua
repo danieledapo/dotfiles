@@ -223,7 +223,7 @@ end)
 -- ============================================================================
 
 vim.g.disable_autoformat = false
-local function toggle_autoformat_on_save()
+local toggle_autoformat_on_save = function()
 	if vim.g.disable_autoformat then
 		vim.g.disable_autoformat = false
 		require("conform").format()
@@ -289,7 +289,7 @@ nmap_leader("gb", function()
 end, "Blame current line")
 
 -- picker
-local function open_picker_at_root(picker_name)
+local open_picker_at_root = function(picker_name)
 	local picker = MiniPick.builtin[picker_name]
 	local root = vim.fs.root(0, { ".git" }) or vim.fn.getcwd()
 	return picker(nil, { source = { cwd = root } })
