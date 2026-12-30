@@ -16,12 +16,14 @@ vim.opt.undofile = true
 -- y copies to clipboard too
 vim.opt.clipboard = "unnamedplus"
 
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+-- folds
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99 -- open buffers unfolded by default
 vim.opt.foldcolumn = "1"
 vim.opt.fillchars = "eob: ,fold: ,foldopen:,foldsep: ,foldinner: ,foldclose:"
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldtext = "" -- keep syntax highlighting
 
 -- ============================================================================
 -- PLUGINS (vim.pack)
