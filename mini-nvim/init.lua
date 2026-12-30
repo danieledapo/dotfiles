@@ -189,7 +189,16 @@ now(function()
 	require("mini.icons").setup({})
 	require("mini.input").setup({})
 	require("mini.notify").setup({})
-	require("mini.starter").setup({ evaluate_single = true })
+
+	local starter = require("mini.starter")
+	starter.setup({
+		evaluate_single = true,
+		items = {
+			starter.sections.recent_files(5, true, false), -- 5 recent files in cwd
+			starter.sections.builtin_actions(),
+		},
+		footer = "",
+	})
 
 	vim.cmd("colorscheme catppuccin-frappe")
 end)
