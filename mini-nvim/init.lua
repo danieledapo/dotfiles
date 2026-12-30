@@ -61,6 +61,7 @@ vim.pack.add({
 	"https://github.com/nvim-treesitter/nvim-treesitter",
 	"https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
 
+	"https://github.com/nvim-lualine/lualine.nvim",
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 })
 
@@ -141,8 +142,35 @@ end)
 -- editing ui
 now(function()
 	-- require("mini.statuscolumn").setup({})
-	require("mini.statusline").setup({})
 	require("mini.tabline").setup({})
+
+	-- lualine has better defaults and coloring than mini.statusline
+	require("lualine").setup({
+		options = {
+			section_separators = "",
+			component_separators = "",
+		},
+		sections = {
+			lualine_b = {
+				"branch",
+				{
+					"diff",
+					source = function()
+						-- live diff status
+						local summary = vim.b.minidiff_summary
+						return summary
+							and {
+								added = summary.add,
+								modified = summary.change,
+								removed = summary.delete,
+							}
+					end,
+				},
+				"diagnostics",
+			},
+			lualine_x = { "filetype" },
+		},
+	})
 end)
 later(function()
 	require("mini.cursorword").setup({})
