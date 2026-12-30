@@ -186,23 +186,9 @@ function install_nvim() {
         exit 1
     fi
 
-    rm -rf ~/.config/nvim.bak
-    mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
-    mv ~/.local/share/nvim ~/.local/share/nvim.bak 2>/dev/null || true
-    mv ~/.local/state/nvim ~/.local/state/nvim.bak 2>/dev/null || true
-    mv ~/.cache/nvim ~/.cache/nvim.bak 2>/dev/null || true
+    rm -rf ~/.config/nvim
+    ln -sf "$(pwd)/mini-nvim" ~/.config/nvim
 
-    git clone https://github.com/LazyVim/starter ~/.config/nvim
-    rm -rf ~/.config/nvim/.git
-
-    mkdir -p ~/.config/nvim/lua/plugins ~/.config/nvim/lua/config
-    ln -sf "$(pwd)/nvim/lua/plugins/mason.lua" ~/.config/nvim/lua/plugins/mason.lua
-    ln -sf "$(pwd)/nvim/lua/plugins/nvim-treesitter.lua" ~/.config/nvim/lua/plugins/nvim-treesitter.lua
-    ln -sf "$(pwd)/nvim/lua/plugins/snacks.lua" ~/.config/nvim/lua/plugins/snacks.lua
-    ln -sf "$(pwd)/nvim/lua/config/keymaps.lua" ~/.config/nvim/lua/config/keymaps.lua
-    ln -sf "$(pwd)/nvim/lua/config/options.lua" ~/.config/nvim/lua/config/options.lua
-
-    nvim -c "Mason"
     nvim -c ':checkhealth'
 }
 
