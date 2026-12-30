@@ -3,6 +3,13 @@
 #
 
 #
+# Utilities
+#
+function cb --description "Copy a file's contents to the clipboard"
+    fish_clipboard_copy < $argv[1]
+end
+
+#
 # Environment
 #
 
